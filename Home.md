@@ -1,2 +1,2 @@
 Welcome to the DEER wiki!
-[Documentation](docs)
+[Documentation](Using-DEER-in-your-project)

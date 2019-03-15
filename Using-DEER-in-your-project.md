@@ -24,7 +24,7 @@ Enabling the creation of new entities is as simple as letting DEER know you want
 <form deer-type="Thing" deer-context="http://schema.org">
     <label>Label:</label>
     <input type="text" deer-key="name" id="form1">
-    <input type="hidden" deer-key="creator" id="form2">
+    <input type="hidden" deer-key="creator" value="Agent1" id="form2">
     <input type="date" deer-key="date" id="form3">
     <select id="form4" onclick="someLocalAction(this)">
         <option>Example choice</option>

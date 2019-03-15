@@ -39,3 +39,9 @@ Enabling the creation of new entities is as simple as letting DEER know you want
 * `deer-type` This is the `@type` that will be associated with the entity saved into the Rerum database. Without a value here, the entire `form` will be ignored by DEER.
 * `deer-context` A useful value to attach to JSON-LD objects. Any value on the `<form>` will be written to all the annotations within. Attach more `@context` values individually by including this attribute on the form elements as well.
 * `deer-key` Each form element (`input`, `select`, `textarea`, `datalist`) will be written into the Rerum database. ([read about annotations](annotations))
+
+The normal behavior for creating a new entity will announce the creation with a ([`deer-created` Event](Events in DEER)) and update the DOM so that the resulting form matches the example below. In addition to throwing errors, complications will also be announced with a ([`deer-error` Event](Events in DEER)).
+
+## Update an Entity or Annotation
+
+To write an update instead of 

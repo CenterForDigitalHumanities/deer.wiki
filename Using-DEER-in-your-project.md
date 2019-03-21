@@ -1,8 +1,8 @@
 To add DEER functionality to your page, include your local file or add a release into your `<head>` or `<body>`. Use `deer-render` for read only displays and `deer-record` if you would like to include data entry.
 
 ```html
-<script src="//:rawgit.whatevs.com/releases/0.1/deer-render.js" module></script>
-<script src="//:rawgit.whatevs.com/releases/0.1/deer-record.js" module></script>
+<script src="//:rawgit.whatevs.com/releases/0.1/deer-render.js" type="module"></script>
+<script src="//:rawgit.whatevs.com/releases/0.1/deer-record.js" type="module"></script>
 ```
 
 ## Render an Entity

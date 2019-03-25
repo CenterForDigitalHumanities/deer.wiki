@@ -48,11 +48,15 @@ Some object type of person is expected and basic information is rendered, if ava
 
 ### Event
 
+### List
+
+### Collection
+
 ## Custom Templates
 
 Easily create a custom template by extending the `deer-render` module. Add a function to `TEMPLATES` that returns an HTML string or template literal that displays your object as you like. The example below adds a template named "example". When you create a new template, be aware that DEER converts the attribute value to lowercase.
 
-```json
+```js
 TEMPLATES.example = function(obj, options={}){
     let tmpl = ``
     for(let char of obj.name){

@@ -1,5 +1,5 @@
 ## Built in Templates
-DEER contains a number of templates that can be used right out of the box. Using the `deer-template` attribute in addition to the `deer-view` attribute, you can call for any of these or your own custom templates simply by name.
+DEER contains a number of templates that can be used right out of the box. Using the [`deer-template`](Glossary#deer-template) attribute in addition to the [`deer-view`](Glossary#deer-view) attribute, you can call for any of these or your own custom templates simply by name.
 
 ```html
 <deer-view deer-id="http://example.com/ID" deer-template="json"></deer-view>

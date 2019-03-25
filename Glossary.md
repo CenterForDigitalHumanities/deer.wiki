@@ -40,7 +40,7 @@ This attribute is required on a [`deer-form`](#deer-form) and will be recorded o
 
 ### deer-key
 
-Within a [`deer-form`](#deer-form), each `<input>` and `<textarea>` with a `deer-key` attribute will be saved as an annotation that asserts the property onto the entity referenced in the `<form>`.
+Within a [`deer-form`](#deer-form), each `<input>`, `<textarea>`, and `<select>` with a `deer-key` attribute will be saved as an annotation that asserts the property onto the entity referenced in the `<form>`.
 
 ### deer-source
 

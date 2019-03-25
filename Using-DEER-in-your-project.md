@@ -7,13 +7,19 @@ To add DEER functionality to your page, include your local file or add a release
 
 ## Rendering a List or Collection
 
-The most common use case for DEER is to present a list of documents or objects that are of known, though perhaps inconsistent, types. Collections will be rendered either as static or dynamic lists. These aggregations' Individual entities would be rendered within a project (see below).
+The most common use case for DEER is to present a list of documents or objects that are of known, though perhaps inconsistent, types. 
+Collections will be rendered either as static or dynamic lists. These aggregations' Individual entities would be rendered within a project (see below).
 
-The list items will be in an unordered list and each item with an `@id` or `id` will have a [click event](Events-in-DEER) attached to it. This event may activate another `deer-view` container that is `deer-listening` to the list container id. The template will attempt to place a label, but poorly described items may only present an index number.
+The list items will be in an unordered list and each item with an `@id` or `id` will have a [click event](Events-in-DEER) attached to it. 
+This event may activate another `deer-view` container that is `deer-listening` to the list container id. 
+The `deer-link` attribute may be added to the list container to either update the `deer-id` of another element on the page or open a new page with the item's `@id` as the hash.
+
+The template will attempt to place a label, but poorly described items may only present an index number.
 
 ### Static Collections
 
-If the aggregation container is generally static, as with some `AnnotationPage`s or `ItemList`s, the list of entities will be rendered either directly from the object or loaded from the property identified in the `deer-list` attribute. The default behavior for a `deer-view` container with a `deer-list` attribute is to apply the basic `list` template.
+If the aggregation container is generally static, as with some `AnnotationPage`s or `ItemList`s, the list of entities will be rendered either directly from the object or loaded from the property identified in the `deer-list` attribute. 
+The default behavior for a `deer-view` container with a `deer-list` attribute is to apply the basic `list` template.
 
 ```json
 {
@@ -40,12 +46,18 @@ If the aggregation container is generally static, as with some `AnnotationPage`s
 ```
 
 ```html
-<deer-view deer-list="itemListElement">
+<deer-view deer-list="itemListElement" deer-link="detail.html">
   <h2>Example Static List</h2>
   <ul>
-    <li deer-id="http://store.rerum.io/v1/id/example1">First Person</li>
-    <li deer-id="http://store.rerum.io/v1/id/example2">Second Person</li>
-    <li deer-id="http://store.rerum.io/v1/id/example3">Third Person</li>
+    <li deer-id="http://store.rerum.io/v1/id/example1">
+      <a href="detail.html#http://store.rerum.io/v1/id/example1">First Person</a>
+    </li>
+    <li deer-id="http://store.rerum.io/v1/id/example2">
+      <a href="detail.html#http://store.rerum.io/v1/id/example2">Second Person</a>
+    </li>
+    <li deer-id="http://store.rerum.io/v1/id/example3">
+      <a href="detail.html#http://store.rerum.io/v1/id/example3">Third Person</a>
+    </li>
   </ul>
 </deer-view>
 ```
@@ -88,11 +100,17 @@ If the aggregation container is dynamic, the list of entities will be loaded fro
 ```
 
 ```html
-<deer-view deer-collection="ExampleDynamicList">
+<deer-view deer-collection="ExampleDynamicList" deer-link="detail.html">
   <ul>
-    <li deer-id="http://store.rerum.io/v1/id/example1">First Person</li>
-    <li deer-id="http://store.rerum.io/v1/id/example2">Second Person</li>
-    <li deer-id="http://store.rerum.io/v1/id/example3">Third Person</li>
+    <li deer-id="http://store.rerum.io/v1/id/example1">
+      <a href="detail.html#http://store.rerum.io/v1/id/example1">First Person</a>
+    </li>
+    <li deer-id="http://store.rerum.io/v1/id/example2">
+      <a href="detail.html#http://store.rerum.io/v1/id/example2">Second Person</a>
+    </li>
+    <li deer-id="http://store.rerum.io/v1/id/example3">
+      <a href="detail.html#http://store.rerum.io/v1/id/example3">Third Person</a>
+    </li>
   </ul>
 </deer-view>
 ```

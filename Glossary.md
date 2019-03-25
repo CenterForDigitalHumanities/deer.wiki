@@ -5,7 +5,7 @@ Terms for adding customizations to a DEER page. These are the defaults in `deer-
 ### deer-view
 
 This element is observed for changes to the [`deer-id`](#deer-id) or [`deer-list`](#deer-list) attributes.
-A [`deer-template`](#deer-template) may be specified. This behavior can be applied to any element using the [`.deer-view`](#.deer-view) class as well.
+A [`deer-template`](#deer-template) may be specified. This behavior can be applied to any element using the [`.deer-view`](#deer-view-1) class as well.
 
 ### deer-form
 

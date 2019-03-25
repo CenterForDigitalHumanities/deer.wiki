@@ -11,15 +11,15 @@ The most common use case for DEER is to present a list of documents or objects t
 Collections will be rendered either as static or dynamic lists. These aggregations' Individual entities would be rendered within a project (see below).
 
 The list items will be in an unordered list and each item with an `@id` or `id` will have a [click event](Events-in-DEER) attached to it. 
-This event may activate another `deer-view` container that is `deer-listening` to the list container id. 
-The `deer-link` attribute may be added to the list container to either update the `deer-id` of another element on the page or open a new page with the item's `@id` as the hash.
+This event may activate another [`deer-view`](Glossary#deer-view) container that is [`deer-listening`](Glossary#deer-listening) to the list container id. 
+The [`deer-link`](Glossary#deer-link) attribute may be added to the list container to either update the [`deer-id`](Glossary#deer-id) of another element on the page or open a new page with the item's `@id` as the hash.
 
 The template will attempt to place a label, but poorly described items may only present an index number.
 
 ### Static Collections
 
-If the aggregation container is generally static, as with some `AnnotationPage`s or `ItemList`s, the list of entities will be rendered either directly from the object or loaded from the property identified in the `deer-list` attribute. 
-The default behavior for a `deer-view` container with a `deer-list` attribute is to apply the basic `list` template.
+If the aggregation container is generally static, as with some `AnnotationPage`s or `ItemList`s, the list of entities will be rendered either directly from the object or loaded from the property identified in the [`deer-list`](Glossary#deer-list) attribute. 
+The default behavior for a [`deer-view`](Glossary#deer-view) container with a [`deer-list`](Glossary#deer-list) attribute is to apply the basic `list` template.
 
 ```json
 {
@@ -66,7 +66,7 @@ In this example, any changes to the collection must be written to the container 
 
 ### Dynamic Collections
 
-If the aggregation container is dynamic, the list of entities will be loaded from the collection name identified in the `deer-collection` attribute. The default behavior for a `deer-view` container with a `deer-collection` attribute is to apply the basic `list` template to the results of a query for objects annotated with the `targetCollection`. These types of lists do not require the `deer-id` attribute.
+If the aggregation container is dynamic, the list of entities will be loaded from the collection name identified in the [`deer-collection`](Glossary#deer-collection) attribute. The default behavior for a [`deer-view`](Glossary#deer-view) container with a [`deer-collection`](Glossary#deer-collection) attribute is to apply the basic `list` template to the results of a query for objects annotated with the `targetCollection`. These types of lists do not require the [`deer-id`](Glossary#deer-id) attribute.
 
 ```json
 // Items in Collection
@@ -119,14 +119,14 @@ In this example, new entities are added to the collection simply by annotating t
 
 ## Render an Entity
 
-Wherever you would like to include an entity on your page, define the container with a `<deer-view>` element or by adding the class `deer-view`. Include the URL of the desired entity and the name of any preferred template.
+Wherever you would like to include an entity on your page, define the container with a [`<deer-view>`](Glossary#deer-view) element or by adding the class [`deer-view`](Glossary#deer-view). Include the URL of the desired entity and the name of any preferred template.
 
 ```html
 <deer-view class="deer-view" deer-id="https://example.com/id/001" deer-template="person"></deer-view>
 ```
 
 * `deer-id` Without the location of the entity, the container will display an error.
-* `deer-template` Add the name of a custom template to replace the default template when rendered. ([read about templates](templates))
+* `deer-template` Add the name of a custom template to replace the default template when rendered. ([read about templates](Extending-DEER-with-Templates))
 
 ## Create an Entity
 

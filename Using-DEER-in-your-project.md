@@ -5,6 +5,100 @@ To add DEER functionality to your page, include your local file or add a release
 <script src="//:rawgit.whatevs.com/releases/0.1/deer-record.js" type="module"></script>
 ```
 
+## Rendering a List or Collection
+
+The most common use case for DEER is to present a list of documents or objects that are of known, though perhaps inconsistent, types. Collections will be rendered either as static or dynamic lists. These aggregations' Individual entities would be rendered within a project (see below).
+
+The list items will be in an unordered list and each item with an `@id` or `id` will have a [click event](Events-in-DEER) attached to it. This event may activate another `deer-view` container that is `deer-listening` to the list container id. The template will attempt to place a label, but poorly described items may only present an index number.
+
+### Static Collections
+
+If the aggregation container is generally static, as with some `AnnotationPage`s or `ItemList`s, the list of entities will be rendered either directly from the object or loaded from the property identified in the `deer-list` attribute. The default behavior for a `deer-view` container with a `deer-list` attribute is to apply the basic `list` template.
+
+```json
+{
+  "@id": "http://store.rerum.io/v1/id/exampleStaticList", 
+  "@context": "http://schema.org",
+  "@type": "ItemList",
+  "name": "Example Static List",
+  "itemListElement": [
+    { 
+      "@id": "http://store.rerum.io/v1/id/example1", 
+      "@type": "Person",
+      "name": "First Person"
+    }, {
+      "@id": "http://store.rerum.io/v1/id/example2", 
+      "@type": "Person",
+      "name": "Second Person"
+    }, {
+      "@id": "http://store.rerum.io/v1/id/example3", 
+      "@type": "Person",
+      "name": "Third Person"
+    }
+  ]
+}
+```
+
+```html
+<deer-view deer-list="itemListElement">
+  <h2>Example Static List</h2>
+  <ul>
+    <li deer-id="http://store.rerum.io/v1/id/example1">First Person</li>
+    <li deer-id="http://store.rerum.io/v1/id/example2">Second Person</li>
+    <li deer-id="http://store.rerum.io/v1/id/example3">Third Person</li>
+  </ul>
+</deer-view>
+```
+
+In this example, any changes to the collection must be written to the container object.
+
+### Dynamic Collections
+
+If the aggregation container is dynamic, the list of entities will be loaded from the collection name identified in the `deer-collection` attribute. The default behavior for a `deer-view` container with a `deer-collection` attribute is to apply the basic `list` template to the results of a query for objects annotated with the `targetCollection`. These types of lists do not require the `deer-id` attribute.
+
+```json
+// Items in Collection
+{ 
+  "@id": "http://store.rerum.io/v1/id/example1", 
+  "@type": "Person",
+  "name": "First Person"
+}
+{
+  "@id": "http://store.rerum.io/v1/id/example2", 
+  "@type": "Person",
+  "name": "Second Person"
+}
+{
+  "@id": "http://store.rerum.io/v1/id/example3", 
+  "@type": "Person",
+  "name": "Third Person"
+}
+
+// Annotation to place in collection
+{
+  "@id": "http://store.rerum.io/v1/id/exampleCollector",
+  "@type": "Annotation",
+  "body": { "targetCollection": "ExampleDynamicList" },
+  "target": [
+    "http://store.rerum.io/v1/id/example1",
+    "http://store.rerum.io/v1/id/example2",
+    "http://store.rerum.io/v1/id/example3"
+  ]
+}
+```
+
+```html
+<deer-view deer-collection="ExampleDynamicList">
+  <ul>
+    <li deer-id="http://store.rerum.io/v1/id/example1">First Person</li>
+    <li deer-id="http://store.rerum.io/v1/id/example2">Second Person</li>
+    <li deer-id="http://store.rerum.io/v1/id/example3">Third Person</li>
+  </ul>
+</deer-view>
+```
+
+In this example, new entities are added to the collection simply by annotating the `targetCollection` property onto them with the appropriate value.
+
 ## Render an Entity
 
 Wherever you would like to include an entity on your page, define the container with a `<deer-view>` element or by adding the class `deer-view`. Include the URL of the desired entity and the name of any preferred template.

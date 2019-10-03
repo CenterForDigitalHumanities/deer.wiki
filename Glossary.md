@@ -57,7 +57,7 @@ In any rendering, adding the `deer-link` to the container provides a base URL fo
 
 ### deer-listening
 
-On a `deer-view` container, this attaches a watcher for [events](Events-in-DEER) that will force a redraw on the referenced entity. The most regular use case for this is perhaps showing detail for an item selected from a list or updating several templates with a single item change.
+On a `deer-view` container, this attaches a watcher for click and custom [events](Events-in-DEER) that will force a redraw on the referenced entity. The most regular use case for this is perhaps showing detail for an item selected from a list or updating several templates with a single item change.
 
 ### deer-template
 
